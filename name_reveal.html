@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- MOBILE VIEW ENABLED -->
+  <title>For Someone Special 💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 15px;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      color: #333;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 380px;   /* looks perfect on all phones */
+      text-align: center;
+      background: white;
+      padding: 35px 25px;
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    #count {
+      font-size: 45px;
+      font-weight: bold;
+      color: #e91e63;
+      margin: 10px 0;
+    }
+
+    #name {
+      font-size: 28px;
+      color: #e91e63;
+      font-weight: bold;
+      display: none;
+      margin-top: 20px;
+      line-height: 1.3;
+    }
+
+    #message {
+      font-size: 15px;
+      margin-top: 10px;
+      color: #444;
+      display: none;
+    }
+
+    #revealBtn {
+      margin-top: 18px;
+      padding: 14px 25px;
+      background: #e91e63;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    #revealBtn:active {
+      transform: scale(0.96);
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Wait for it… ✨</h2>
+    <p>Your special name will appear in</p>
+
+    <div id="count">10</div>
+
+    <!-- Reveal Button -->
+    <button id="revealBtn" onclick="revealName()">Tap to Reveal 💛</button>
+
+    <div id="name">Fariha (فرحہ) 🌸</div>
+    <div id="message">Because you bring joy the same way this name does 💛</div>
+  </div>
+
+  <script>
+    let counter = 10;
+    const countEl = document.getElementById("count");
+    const revealBtn = document.getElementById("revealBtn");
+    const nameEl = document.getElementById("name");
+    const msgEl = document.getElementById("message");
+
+    // Countdown
+    const timer = setInterval(() => {
+      counter--;
+      countEl.textContent = counter;
+
+      if (counter === 0) {
+        clearInterval(timer);
+        countEl.style.display = "none";
+        revealBtn.style.display = "inline-block"; // Show button
+      }
+    }, 1000);
+
+    // Reveal logic
+    function revealName() {
+      revealBtn.style.display = "none";
+      nameEl.style.display = "block";
+      msgEl.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
